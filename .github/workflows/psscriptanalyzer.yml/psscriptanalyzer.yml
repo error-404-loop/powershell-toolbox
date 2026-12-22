@@ -1,0 +1,39 @@
+name: PSScriptAnalyzer
+
+on:
+  push:
+    paths:
+      - 'scripts/**/*.ps1'
+      - '.github/workflows/psscriptanalyzer.yml'
+  pull_request:
+    paths:
+      - 'scripts/**/*.ps1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PSScriptAnalyzer on scripts/
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          $results = Invoke-ScriptAnalyzer -Path ./scripts -Recurse
+          if ($results) {
+            $results | Format-Table Severity, RuleName, ScriptName, Line, Message -AutoSize | Out-String -Width 200 | Write-Host
+          } else {
+            Write-Host "PSScriptAnalyzer: no findings."
+          }
+          $errors = $results | Where-Object Severity -eq 'Error'
+          if ($errors) {
+            Write-Host "::error::PSScriptAnalyzer found $($errors.Count) error(s)."
+            exit 1
+          }
+          $warnings = $results | Where-Object Severity -eq 'Warning'
+          if ($warnings) {
+            Write-Host "PSScriptAnalyzer: $($warnings.Count) warning(s) — shown above, not failing the build."
+          }
