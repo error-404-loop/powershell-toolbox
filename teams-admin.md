@@ -50,3 +50,28 @@ Get-CsPhoneNumberAssignment
 Set-CsPhoneNumberAssignment -Identity rbecker@contoso.com -PhoneNumber +15755550100 -PhoneNumberType CallingPlan
 Get-CsOnlineDialPlan
 ```
+## Bulk provisioning from CSV (Teams Phone rollout)
+Adapted from Microsoft FastTrack's official Teams Phone snippet
+(microsoft.github.io/FastTrack/r/teams-phone-system-snippets/).
+CSV columns: UserPrincipalName, PhoneNumber, PhoneNumberType, LocationId,
+VoiceRoutingPolicy. PhoneNumberType is CallingPlan, OperatorConnect, or
+DirectRouting. LocationId is required for Calling Plan numbers (emergency
+location). Pilot with 2–3 users before running the full list.
+```powershell
+$users = Import-Csv .\teams-phone-users.csv
+foreach ($user in $users) {
+    if ($user.PhoneNumberType -eq "CallingPlan") {
+        Set-CsPhoneNumberAssignment -Identity $user.UserPrincipalName -PhoneNumber $user.PhoneNumber -PhoneNumberType CallingPlan -LocationId $user.LocationId
+    } else {
+        Set-CsPhoneNumberAssignment -Identity $user.UserPrincipalName -PhoneNumber $user.PhoneNumber -PhoneNumberType $user.PhoneNumberType
+    }
+    if ($user.VoiceRoutingPolicy) {
+        Grant-CsOnlineVoiceRoutingPolicy -Identity $user.UserPrincipalName -PolicyName $user.VoiceRoutingPolicy
+    }
+    # Add Grant-CsTenantDialPlan / Grant-CsTeamsCallingPolicy here if your
+    # design assigns those per user.
+}
+```
+
+Curated tools and blogs for Teams Calling (Microsoft365DSC, FastTrack,
+what to avoid, who to follow): see `teams-calling-resources.md`.
