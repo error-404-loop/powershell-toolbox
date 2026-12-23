@@ -13,13 +13,16 @@ Get-CsOnlineUser
 Get-CsOnlineUser -Identity rbecker@contoso.com
 Get-CsOnlineUser -Filter {FeatureTypes -contains "Phone System"}   # who has Teams Phone
 Get-CsOnlineVoiceUser
+Get-CsOnlineUser -Identity rbecker@contoso.com | Select-Object DisplayName, LineURI, EnterpriseVoiceEnabled, OnlineVoiceRoutingPolicy, TenantDialPlan, TeamsCallingPolicy   # one-line voice snapshot
 ```
 
 ## Teams and channels
 ```powershell
 Get-Team
 Get-Team -DisplayName "IT Staff"
+Get-Team -Archived $true                            # find archived Teams
 Get-TeamUser -GroupId <group-id>
+Add-TeamUser -GroupId <group-id> -User rbecker@contoso.com -Role Owner   # add a backup owner
 Get-TeamChannel -GroupId <group-id>
 ```
 
@@ -28,8 +31,21 @@ Get-TeamChannel -GroupId <group-id>
 Get-CsTeamsClientConfiguration          # tenant-wide client settings
 Get-CsTeamsMeetingPolicy
 Get-CsTeamsMessagingPolicy
+Get-CsTeamsCallingPolicy
 Grant-CsTeamsMeetingPolicy -Identity rbecker@contoso.com -PolicyName "AllOn"
 Grant-CsTeamsMessagingPolicy -Identity rbecker@contoso.com -PolicyName $null   # back to global
+Grant-CsTeamsCallingPolicy -Identity rbecker@contoso.com -PolicyName "<policy-name>"
+```
+
+## Bulk / batch policy assignment
+Assign a calling, meeting, or other supported policy to a list of users.
+The job runs asynchronously (up to 5,000 users per batch). Use a SIP
+address or object ID — a UPN that differs from the SIP address will fail.
+```powershell
+$users = @("rbecker@contoso.com", "<user>@contoso.com")
+New-CsBatchPolicyAssignmentOperation -PolicyType TeamsCallingPolicy -PolicyName "<policy-name>" -Identity $users   # or TeamsMeetingPolicy
+Get-CsBatchPolicyAssignmentOperation                # status of batch jobs from the last 30 days
+Get-CsBatchPolicyAssignmentOperation -Identity <operation-id>   # per-user results for one job
 ```
 
 ## Teams Phone — call queues and auto attendants
@@ -38,6 +54,7 @@ Get-CsCallQueue
 Get-CsCallQueue -Identity <queue-id>
 Get-CsAutoAttendant
 Get-CsAutoAttendant -Identity <aa-id>
+Get-CsOnlineApplicationInstance                     # resource accounts for call queues and auto attendants
 ```
 
 Call queues connect callers to agents through a **conference** by default —
@@ -47,9 +64,17 @@ so if a queue behaves oddly, check it is still on conference mode.
 ## Phone numbers
 ```powershell
 Get-CsPhoneNumberAssignment
+Get-CsPhoneNumberAssignment -PstnAssignmentStatus Unassigned   # available numbers ready to assign
 Set-CsPhoneNumberAssignment -Identity rbecker@contoso.com -PhoneNumber +15755550100 -PhoneNumberType CallingPlan
+Remove-CsPhoneNumberAssignment -Identity rbecker@contoso.com -RemoveAll   # offboarding — unassign every number
 Get-CsOnlineDialPlan
 ```
+
+## Emergency (E911) locations
+```powershell
+Get-CsOnlineLisLocation                             # emergency location GUIDs for -LocationId
+```
+
 ## Bulk provisioning from CSV (Teams Phone rollout)
 Adapted from Microsoft FastTrack's official Teams Phone snippet
 (microsoft.github.io/FastTrack/r/teams-phone-system-snippets/).
