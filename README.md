@@ -19,35 +19,28 @@ A place to keep the PowerShell commands and scripts I actually use, so I don't h
 | Get-SystemInfo.ps1 | One-screen health snapshot of the local machine |
 | Get-PasswordExpiryReport.ps1 | Password expiry report (users whose passwords expire soon) |
 | Export-ADPhoneBook.ps1 | Exports a staff phone book from Active Directory to CSV and/or HTML |
-| Export-TeamsPhonePrep.ps1 | Read-only Teams Phone export: rollout-prep, unassigned numbers, and E911 locations as CSVs for [Teams Phone Builder](https://error404loop.com/teams-phone-builder/) |
-| Find-LockedOutUsers.ps1 | Lists locked-out AD accounts and unlocks them after confirmation |
-| Get-DescriptionAudit.ps1 | Audits the AD Description field for redundant "Last, First" values |
-| Get-InactiveADUsers.ps1 | Finds enabled AD accounts that have not logged on recently |
-| Get-LicenseReport.ps1 | Microsoft 365 license report: per-SKU assigned vs available, plus which user holds what |
-| Get-LowDiskReport.ps1 | Reports low disk space across machines via CIM |
-| Get-MFAStatusReport.ps1 | Lists users who have no MFA method registered in Entra ID |
-| Get-PendingReboot.ps1 | Checks machines for a pending reboot |
-| Get-ServiceAccountAudit.ps1 | Audits AD for likely service accounts and the risky flags on them |
-| Get-StaleGuests.ps1 | Finds stale Entra ID guest accounts |
-| Get-TeamsOwnerCheck.ps1 | Finds Microsoft 365 groups and Teams with fewer than two owners |
+| Export-TeamsPhonePrep.ps1 | Prepares users, resource accounts and a CSV for a new Teams Phone number assignment |
+| Find-LockedOutUsers.ps1 | Lists accounts locked out in Active Directory |
+| Get-DescriptionAudit.ps1 | Audits the AD Description attribute for accounts that haven't been cleaned up |
+| Get-InactiveADUsers.ps1 | Audits inactive AD accounts for security review |
+| Get-InactiveGuestAudit.ps1 | Audits Entra ID guest accounts for inactivity (90-day default) and writes a CSV report. Report-only by default; deletion stays off unless deliberately enabled. From PnP Script Samples. |
+| Get-LicenseReport.ps1 | Licensing report: who is using (or not using) which license |
+| Get-LowDiskReport.ps1 | Flags servers and computers that are running out of disk space |
+| Get-MFAStatusReport.ps1 | Lists users missing MFA |
+| Get-PendingReboot.ps1 | Flags machines with a pending reboot |
+| Get-ServiceAccountAudit.ps1 | Lists service accounts and their password settings |
+| Get-StaleGuests.ps1 | Flags Entra ID guest accounts that haven't been used in a while |
+| Get-TeamsNumbers.ps1 | Inventories assigned Teams phone numbers (LineURI) across users, resource accounts and rooms; reports the next available number and how many remain in each range. Read-only. By Ståle Hansen (MVP). |
+| Get-TeamsOwnerCheck.ps1 | Flags Teams whose owners have left the company |
 
-## Ground rules
+## Usage
 
-- No personal, customer, or company data in this repo — ever.
-- No real server names, usernames, passwords, tenant IDs, or API keys. Use placeholders like `<server>`, `<user>`, `<tenant>`.
-- Scripts here are my personal notes and helpers, not official guidance. Test before using them in production.
-- If a command is untested, mark it as such.
+- `.\scripts\Get-SystemInfo.ps1` — quick local health check
+- `.\scripts\Get-MFAStatusReport.ps1` — audit MFA enrolment across users
+- Open any script in the `scripts/` folder and read its header comments before running it — they list requirements (module installs, permissions, expected outputs).
 
-## How to use
+## Notes
 
-1. Read the guide first — [sysadmin-basics.md](sysadmin-basics.md), [microsoft-365.md](microsoft-365.md), [teams-admin.md](teams-admin.md), [teams-calling-resources.md](teams-calling-resources.md).
-2. Run scripts from `scripts/` with PowerShell 7+ where possible.
-3. Change the placeholders before running anything: `<server>`, `<user>`, `<tenant>`, `<group>`.
-4. Never paste output containing real usernames, email addresses, or tenant details into issues or PRs.
-
-## Reference docs
-
-- [Microsoft Learn — PowerShell](https://learn.microsoft.com/powershell/)
-- [Microsoft Learn — Active Directory](https://learn.microsoft.com/windows-server/identity/ad-ds/)
-- [Microsoft 365 admin center](https://admin.microsoft.com/)
-- [Microsoft Teams admin center](https://admin.teams.microsoft.com/)
+- Most scripts are report-only. A few *do* write output (CSV, HTML, email) — read the header before running them.
+- Scripts that talk to Entra ID / Microsoft Graph need an app registration or delegated permissions — see the `microsoft-365.md` notes before running them.
+- This toolbox was started after watching [this video](https://www.youtube.com/watch?v=3h1zJ3wV3Zg) and is still work in progress.
