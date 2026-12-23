@@ -19,6 +19,7 @@ A place to keep the PowerShell commands and scripts I actually use, so I don't h
 | Get-SystemInfo.ps1 | One-screen health snapshot of the local machine |
 | Get-PasswordExpiryReport.ps1 | Password expiry report (users whose passwords expire soon) |
 | Export-ADPhoneBook.ps1 | Exports a staff phone book from Active Directory to CSV and/or HTML |
+| Export-TeamsPhonePrep.ps1 | Read-only Teams Phone export: rollout-prep, unassigned numbers, and E911 locations as CSVs for [Teams Phone Builder](https://error404loop.com/teams-phone-builder/) |
 | Find-LockedOutUsers.ps1 | Lists locked-out AD accounts and unlocks them after confirmation |
 | Get-DescriptionAudit.ps1 | Audits the AD Description field for redundant "Last, First" values |
 | Get-InactiveADUsers.ps1 | Finds enabled AD accounts that have not logged on recently |

@@ -98,5 +98,23 @@ foreach ($user in $users) {
 }
 ```
 
+## Export CSVs for Teams Phone Builder (read-only)
+`scripts/Export-TeamsPhonePrep.ps1` pulls Enterprise Voice users who
+still have no LineURI, unassigned numbers, and E911 locations into
+CSVs. `teams-rollout-prep.csv` already has the Bulk Assign headers
+Teams Phone Builder expects (UserPrincipalName, PhoneNumber,
+PhoneNumberType, LocationId, VoiceRoutingPolicy, TeamsCallingPolicy).
+Fill PhoneNumber — and LocationId for Calling Plan — then paste or
+upload the file at https://error404loop.com/teams-phone-builder/.
+The builder runs locally in the browser and generates the assignment
+PowerShell; this export itself changes nothing in the tenant.
+```powershell
+.\Export-TeamsPhonePrep.ps1
+.\Export-TeamsPhonePrep.ps1 -DefaultPhoneNumberType DirectRouting
+.\Export-TeamsPhonePrep.ps1 -IncludeAssignedUsers          # also writes teams-assigned-users.csv for audit / Bulk Offboard
+.\Export-TeamsPhonePrep.ps1 -TeamsEnvironmentName TeamsGCCH   # GCC High; omit for commercial or GCC
+.\Export-TeamsPhonePrep.ps1 -SkipConnect                   # already connected to MicrosoftTeams
+```
+
 Curated tools and blogs for Teams Calling (Microsoft365DSC, FastTrack,
 what to avoid, who to follow): see `teams-calling-resources.md`.
