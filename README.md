@@ -32,6 +32,7 @@ A place to keep the PowerShell commands and scripts I actually use, so I don't h
 | Get-StaleGuests.ps1 | Flags Entra ID guest accounts that haven't been used in a while |
 | Get-TeamsNumbers.ps1 | Inventories assigned Teams phone numbers (LineURI) across users, resource accounts and rooms; reports the next available number and how many remain in each range. Read-only. By Ståle Hansen (MVP). |
 | Get-TeamsOwnerCheck.ps1 | Flags Teams whose owners have left the company |
+| Set-DescriptionNameOrder.ps1 | Rewrites AD user Description values from "Lastname, Firstname" to "Firstname Lastname". Preview by default — changes are made only with -Apply — and always writes a CSV report of changes and skips. |
 
 ## Usage
 
