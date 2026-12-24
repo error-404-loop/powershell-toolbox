@@ -19,6 +19,7 @@ A place to keep the PowerShell commands and scripts I actually use, so I don't h
 | Get-SystemInfo.ps1 | One-screen health snapshot of the local machine |
 | Get-PasswordExpiryReport.ps1 | Password expiry report (users whose passwords expire soon) |
 | Export-ADPhoneBook.ps1 | Exports a staff phone book from Active Directory to CSV and/or HTML |
+| Export-PhoneAssignments.ps1 | Exports all Teams phone number assignments (assigned and unassigned) with user details and emergency location info to CSV. Read-only. By Elio Carmelitano (MIT). |
 | Export-TeamsPhonePrep.ps1 | Prepares users, resource accounts and a CSV for a new Teams Phone number assignment |
 | Find-LockedOutUsers.ps1 | Lists accounts locked out in Active Directory |
 | Get-DescriptionAudit.ps1 | Audits the AD Description attribute for accounts that haven't been cleaned up |
@@ -30,7 +31,6 @@ A place to keep the PowerShell commands and scripts I actually use, so I don't h
 | Get-PendingReboot.ps1 | Flags machines with a pending reboot |
 | Get-ServiceAccountAudit.ps1 | Lists service accounts and their password settings |
 | Get-StaleGuests.ps1 | Flags Entra ID guest accounts that haven't been used in a while |
-| Get-TeamsNumbers.ps1 | Inventories assigned Teams phone numbers (LineURI) across users, resource accounts and rooms; reports the next available number and how many remain in each range. Read-only. By Ståle Hansen (MVP). |
 | Get-TeamsOwnerCheck.ps1 | Flags Teams whose owners have left the company |
 | Set-DescriptionNameOrder.ps1 | Rewrites AD user Description values from "Lastname, Firstname" to "Firstname Lastname". Preview by default — changes are made only with -Apply — and always writes a CSV report of changes and skips. |
 
