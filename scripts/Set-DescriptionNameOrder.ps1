@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Rewrites Active Directory user Description values from "Lastname, Firstname" to "Firstname Lastname".
 

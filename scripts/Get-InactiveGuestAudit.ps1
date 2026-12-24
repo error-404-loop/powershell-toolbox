@@ -1,4 +1,4 @@
-# Get-InactiveGuestAudit.ps1
+﻿# Get-InactiveGuestAudit.ps1
 # Source: PnP Script Samples — "Delete inactive Guest User" (aad-inactive-guest-delete)
 # https://pnp.github.io/script-samples/samples/aad-inactive-guest-delete/
 # Community sample provided "as is" by its author via the PnP Script Samples gallery (MIT).
@@ -83,7 +83,7 @@ if (-not (Test-Path -Path $Config.ReportPath)) {
 # LOGGING FUNCTION
 # ============================================================
 
-function Write-Log {
+function Write-AuditLog {
     param (
         [Parameter(Mandatory)]
         [string]$Message,
@@ -104,12 +104,12 @@ function Write-Log {
 # START
 # ============================================================
 
-Write-Log "============================================================"
-Write-Log "Guest account inactivity audit started"
-Write-Log "Execution mode: $(if ($Config.ExecuteDeletion) { 'DELETE' } else { 'REPORT ONLY' })"
-Write-Log "Inactivity threshold: $($Config.InactiveDays) days"
-Write-Log "Cut-off date: $($CalcDate.ToString('yyyy-MM-dd HH:mm:ss'))"
-Write-Log "============================================================"
+Write-AuditLog "============================================================"
+Write-AuditLog "Guest account inactivity audit started"
+Write-AuditLog "Execution mode: $(if ($Config.ExecuteDeletion) { 'DELETE' } else { 'REPORT ONLY' })"
+Write-AuditLog "Inactivity threshold: $($Config.InactiveDays) days"
+Write-AuditLog "Cut-off date: $($CalcDate.ToString('yyyy-MM-dd HH:mm:ss'))"
+Write-AuditLog "============================================================"
 
 # ============================================================
 # CONNECT TO MICROSOFT GRAPH
@@ -117,18 +117,18 @@ Write-Log "============================================================"
 
 try {
 
-    Write-Log "Connecting to Microsoft Graph..."
+    Write-AuditLog "Connecting to Microsoft Graph..."
 
     Connect-MgGraph `
         -Scopes "User.Read.All", "AuditLog.Read.All" `
         -NoWelcome
 
-    Write-Log "Successfully connected to Microsoft Graph."
+    Write-AuditLog "Successfully connected to Microsoft Graph."
 
 }
 catch {
 
-    Write-Log "Failed to connect to Microsoft Graph: $($_.Exception.Message)" "ERROR"
+    Write-AuditLog "Failed to connect to Microsoft Graph: $($_.Exception.Message)" "ERROR"
     throw
 }
 
@@ -138,7 +138,7 @@ catch {
 
 try {
 
-    Write-Log "Retrieving guest accounts..."
+    Write-AuditLog "Retrieving guest accounts..."
 
     $GuestUsers = Get-MgUser `
         -Filter "userType eq 'Guest'" `
@@ -152,12 +152,12 @@ try {
                    AccountEnabled,
                    SignInActivity
 
-    Write-Log "Guest accounts retrieved: $($GuestUsers.Count)"
+    Write-AuditLog "Guest accounts retrieved: $($GuestUsers.Count)"
 
 }
 catch {
 
-    Write-Log "Failed to retrieve guest accounts: $($_.Exception.Message)" "ERROR"
+    Write-AuditLog "Failed to retrieve guest accounts: $($_.Exception.Message)" "ERROR"
 
     Disconnect-MgGraph | Out-Null
     throw
@@ -191,7 +191,7 @@ foreach ($User in $GuestUsers) {
 
         $ExcludedUsers++
 
-        Write-Log "Excluded user: $UPN"
+        Write-AuditLog "Excluded user: $UPN"
 
         continue
     }
@@ -200,7 +200,7 @@ foreach ($User in $GuestUsers) {
 
         $ExcludedUsers++
 
-        Write-Log "Excluded domain user: $UPN"
+        Write-AuditLog "Excluded domain user: $UPN"
 
         continue
     }
@@ -295,11 +295,11 @@ foreach ($User in $GuestUsers) {
 # SUMMARY
 # ============================================================
 
-Write-Log "Guest accounts assessed: $($GuestUsers.Count)"
-Write-Log "Active accounts: $ActiveUsers"
-Write-Log "Excluded accounts: $ExcludedUsers"
-Write-Log "Never-used inactive accounts: $NeverUsedUsers"
-Write-Log "Inactive accounts identified: $($InactiveUsers.Count)"
+Write-AuditLog "Guest accounts assessed: $($GuestUsers.Count)"
+Write-AuditLog "Active accounts: $ActiveUsers"
+Write-AuditLog "Excluded accounts: $ExcludedUsers"
+Write-AuditLog "Never-used inactive accounts: $NeverUsedUsers"
+Write-AuditLog "Inactive accounts identified: $($InactiveUsers.Count)"
 
 # ============================================================
 # EXPORT REPORT
@@ -321,11 +321,11 @@ try {
                 -NoTypeInformation `
                 -Encoding UTF8
 
-        Write-Log "Audit report created: $ReportPath"
+        Write-AuditLog "Audit report created: $ReportPath"
     }
     else {
 
-        Write-Log "No inactive guest accounts identified."
+        Write-AuditLog "No inactive guest accounts identified."
 
         # Still create a report so that every execution
         # has an auditable output.
@@ -335,13 +335,13 @@ try {
                 -NoTypeInformation `
                 -Encoding UTF8
 
-        Write-Log "Empty audit report created: $ReportPath"
+        Write-AuditLog "Empty audit report created: $ReportPath"
     }
 
 }
 catch {
 
-    Write-Log "Failed to create audit report: $($_.Exception.Message)" "ERROR"
+    Write-AuditLog "Failed to create audit report: $($_.Exception.Message)" "ERROR"
 }
 
 # ============================================================
@@ -350,16 +350,16 @@ catch {
 
 if ($Config.ExecuteDeletion -and $InactiveUsers.Count -gt 0) {
 
-    Write-Log "============================================================"
-    Write-Log "DELETION MODE ENABLED"
-    Write-Log "Inactive users scheduled for deletion: $($InactiveUsers.Count)"
-    Write-Log "============================================================"
+    Write-AuditLog "============================================================"
+    Write-AuditLog "DELETION MODE ENABLED"
+    Write-AuditLog "Inactive users scheduled for deletion: $($InactiveUsers.Count)"
+    Write-AuditLog "============================================================"
 
     foreach ($InactiveUser in $InactiveUsers) {
 
         try {
 
-            Write-Log "Attempting deletion: $($InactiveUser.UserPrincipalName)"
+            Write-AuditLog "Attempting deletion: $($InactiveUser.UserPrincipalName)"
 
             $InactiveUser.DeletionAttempted = $true
 
@@ -371,7 +371,7 @@ if ($Config.ExecuteDeletion -and $InactiveUsers.Count -gt 0) {
             $InactiveUser.DeletionSuccessful = $true
             $InactiveUser.RecommendedAction = "Deleted"
 
-            Write-Log "Successfully deleted: $($InactiveUser.UserPrincipalName)"
+            Write-AuditLog "Successfully deleted: $($InactiveUser.UserPrincipalName)"
 
         }
         catch {
@@ -380,7 +380,7 @@ if ($Config.ExecuteDeletion -and $InactiveUsers.Count -gt 0) {
             $InactiveUser.RecommendedAction = "Deletion Failed"
             $InactiveUser.Error = $_.Exception.Message
 
-            Write-Log `
+            Write-AuditLog `
                 "Failed to delete $($InactiveUser.UserPrincipalName): $($_.Exception.Message)" `
                 "ERROR"
         }
@@ -395,21 +395,21 @@ if ($Config.ExecuteDeletion -and $InactiveUsers.Count -gt 0) {
                 -NoTypeInformation `
                 -Encoding UTF8
 
-        Write-Log "Final deletion audit report updated."
+        Write-AuditLog "Final deletion audit report updated."
 
     }
     catch {
 
-        Write-Log "Failed to update final audit report: $($_.Exception.Message)" "ERROR"
+        Write-AuditLog "Failed to update final audit report: $($_.Exception.Message)" "ERROR"
     }
 }
 else {
 
     if ($InactiveUsers.Count -gt 0) {
 
-        Write-Log "REPORT ONLY mode enabled."
-        Write-Log "No accounts were deleted."
-        Write-Log "Review the audit report before any remediation."
+        Write-AuditLog "REPORT ONLY mode enabled."
+        Write-AuditLog "No accounts were deleted."
+        Write-AuditLog "Review the audit report before any remediation."
     }
 }
 
@@ -421,12 +421,12 @@ try {
 
     Disconnect-MgGraph | Out-Null
 
-    Write-Log "Disconnected from Microsoft Graph."
+    Write-AuditLog "Disconnected from Microsoft Graph."
 
 }
 catch {
 
-    Write-Log "Unable to disconnect cleanly from Microsoft Graph." "WARNING"
+    Write-AuditLog "Unable to disconnect cleanly from Microsoft Graph." "WARNING"
 }
 
 # ============================================================
@@ -436,10 +436,10 @@ catch {
 $ExecutionEnd = Get-Date
 $Duration = $ExecutionEnd - $ExecutionStart
 
-Write-Log "============================================================"
-Write-Log "Guest account inactivity audit completed"
-Write-Log "Execution duration: $($Duration.ToString())"
-Write-Log "Inactive accounts identified: $($InactiveUsers.Count)"
-Write-Log "Report: $ReportPath"
-Write-Log "============================================================"
+Write-AuditLog "============================================================"
+Write-AuditLog "Guest account inactivity audit completed"
+Write-AuditLog "Execution duration: $($Duration.ToString())"
+Write-AuditLog "Inactive accounts identified: $($InactiveUsers.Count)"
+Write-AuditLog "Report: $ReportPath"
+Write-AuditLog "============================================================"
 
