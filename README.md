@@ -16,10 +16,10 @@ A place to keep the PowerShell commands and scripts I actually use, so I don't h
 
 | Script | What it does |
 | --- | --- |
-| Get-SystemInfo.ps1 | One-screen health snapshot of the machine you're on |
+| Get-SystemInfo.ps1 | One-screen health snapshot of the local machine |
 | Get-PasswordExpiryReport.ps1 | Password expiry report (users whose passwords expire soon) |
 | Export-ADPhoneBook.ps1 | Exports a staff phone book from Active Directory to CSV and/or HTML |
-| Export-PhoneAssignments.ps1 | Exports all Teams phone number assignments (assigned and unassigned) with user details and emergency location info to CSV. Read-only. By Elio Carmeliano (MIT). |
+| Export-PhoneAssignments.ps1 | Exports all Teams phone number assignments (assigned and unassigned) with user details and emergency location info to CSV. Read-only. By Elio Carmelitano (MIT). |
 | Export-TeamsPhonePrep.ps1 | Prepares users, resource accounts and a CSV for a new Teams Phone number assignment |
 | Find-LockedOutUsers.ps1 | Lists accounts locked out in Active Directory |
 | Get-DescriptionAudit.ps1 | Audits the AD Description attribute for accounts that haven't been cleaned up |
