@@ -16,37 +16,33 @@ A place to keep the PowerShell commands and scripts I actually use, so I don't h
 
 | Script | What it does |
 | --- | --- |
-| Get-SystemInfo.ps1 | Collects OS, hardware, uptime, and disk/network status. |
-| Get-PasswordExpiryReport.ps1 | Lists users whose passwords expire soon. |
-| Export-ADPhoneBook.ps1 | Exports an Active Directory phone book (CSV). |
-| Export-PhoneAssignments.ps1 | Exports phone number assignments for Teams users. |
-| Export-TeamsPhonePrep.ps1 | Prepares a Teams phone assignment CSV for import. |
-| Find-LockedOutUsers.ps1 | Finds locked-out Active Directory accounts. |
-| Get-DescriptionAudit.ps1 | Audits computer descriptions in Active Directory. |
-| Get-InactiveADUsers.ps1 | Lists inactive Active Directory users. |
-| Get-InactiveGuestAudit.ps1 | Audits inactive Entra ID guest accounts. |
-| Get-LicenseReport.ps1 | Reports Microsoft 365 license usage. |
-| Get-LowDiskReport.ps1 | Lists computers with low disk space. |
-| Get-MFAStatusReport.ps1 | Reports MFA status for Entra ID users. |
-| Get-PendingReboot.ps1 | Lists computers with a pending reboot. |
-| Get-ServiceAccountAudit.ps1 | Audits service accounts in Active Directory. |
-| Get-StaleGuests.ps1 | Lists stale Entra ID guest accounts. |
-| Get-TeamsOwnerCheck.ps1 | Checks Teams owners in Microsoft Teams. |
+| Get-SystemInfo.ps1 | One-screen health snapshot of the machine you're on |
+| Get-PasswordExpiryReport.ps1 | Password expiry report (users whose passwords expire soon) |
+| Export-ADPhoneBook.ps1 | Exports a staff phone book from Active Directory to CSV and/or HTML |
+| Export-PhoneAssignments.ps1 | Exports all Teams phone number assignments (assigned and unassigned) with user details and emergency location info to CSV. Read-only. By Elio Carmeliano (MIT). |
+| Export-TeamsPhonePrep.ps1 | Prepares users, resource accounts and a CSV for a new Teams Phone number assignment |
+| Find-LockedOutUsers.ps1 | Lists accounts locked out in Active Directory |
+| Get-DescriptionAudit.ps1 | Audits the AD Description attribute for accounts that haven't been cleaned up |
+| Get-InactiveADUsers.ps1 | Audits inactive AD accounts for security review |
+| Get-InactiveGuestAudit.ps1 | Audits Entra ID guest accounts for inactivity (90-day default) and writes a CSV report. Report-only by default; deletion stays off unless deliberately enabled. From PnP Script Samples. |
+| Get-LicenseReport.ps1 | Licensing report: who is using (or not using) which license |
+| Get-LowDiskReport.ps1 | Flags servers and computers that are running out of disk space |
+| Get-MFAStatusReport.ps1 | Lists users missing MFA |
+| Get-PendingReboot.ps1 | Flags machines with a pending reboot |
+| Get-ServiceAccountAudit.ps1 | Lists service accounts and their password settings |
+| Get-StaleGuests.ps1 | Flags Entra ID guest accounts that haven't been used in a while |
+| Get-TeamsOwnerCheck.ps1 | Flags Teams whose owners have left the company |
 | Recreate-DistributionGroup.ps1 | Recreates a synced on-prem distribution group as a cloud-only group in Exchange Online: -CreatePlaceHolder copies attributes and members to a hidden Cloud- placeholder and exports the addresses; -Finalize renames the placeholder and applies the original name and addresses. |
-| Set-DescriptionNameOrder.ps1 | Reorders computer descriptions by name. |
+| Set-DescriptionNameOrder.ps1 | Rewrites AD user Description values from "Lastname, Firstname" to "Firstname Lastname". Preview by default — changes are made only with -Apply — and always writes a CSV report of changes and skips. |
 
 ## Usage
 
-To run a script, open PowerShell and run:
+- `.\scripts\Get-SystemInfo.ps1` — quick local health check
+- `.\scripts\Get-MFAStatusReport.ps1` — audit MFA enrolment across users
+- Open any script in the `scripts/` folder and read its header comments before running it — they list requirements (module installs, permissions, expected outputs).
 
-```powershell
-Set-Location scripts
-.\Get-SystemInfo.ps1
-```
+## Notes
 
-- Some scripts need admin rights — right-click PowerShell and choose Run as administrator.
-- Microsoft 365 scripts need the right modules, e.g. `Microsoft.Graph` and `ExchangeOnlineManagement`.
-
-## Learning
-
-I use this repo alongside the notes on my YouTube channel: https://www.youtube.com/@SysAdminScribbles
+- Most scripts are report-only. A few *do* write output (CSV, HTML, email) — read the header before running them.
+- Scripts that talk to Entra ID / Microsoft Graph need an app registration or delegated permissions — see the `microsoft-365.md` notes before running them.
+- This toolbox was started after watching [this video](https://www.youtube.com/watch?v=3h1zJ3wV3Zg) and is still work in progress.
