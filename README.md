@@ -38,7 +38,7 @@ A place to keep the PowerShell commands and scripts I actually use, so I don't h
 
 ## Usage
 
- `.\scripts\Get-SystemInfo.ps1` — quick local health check
+ -\scripts\Get-SystemInfo.ps1` — quick local health check
 - `.\scripts\Get-MFAStatusReport.ps1` — audit MFA enrolment across users
 - Open any script in the `scripts/` folder and read its header comments before running it — they list requirements (module installs, permissions, expected outputs).
 
