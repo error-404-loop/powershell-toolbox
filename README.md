@@ -34,10 +34,11 @@ A place to keep the PowerShell commands and scripts I actually use, so I don't h
 | Get-TeamsOwnerCheck.ps1 | Flags Teams whose owners have left the company |
 | Recreate-DistributionGroup.ps1 | Recreates a synced on-prem distribution group as a cloud-only group in Exchange Online: -CreatePlaceHolder copies attributes and members to a hidden Cloud- placeholder and exports the addresses; -Finalize renames the placeholder and applies the original name and addresses. |
 | Set-DescriptionNameOrder.ps1 | Rewrites AD user Description values from "Lastname, Firstname" to "Firstname Lastname". Preview by default — changes are made only with -Apply — and always writes a CSV report of changes and skips. |
+| Start-ServiceDeskToolbox.ps1 | Menu-driven service desk toolbox: pick a number, run a diagnostic. |
 
 ## Usage
 
-- `.\scripts\Get-SystemInfo.ps1` — quick local health check
+ `.\scripts\Get-SystemInfo.ps1` — quick local health check
 - `.\scripts\Get-MFAStatusReport.ps1` — audit MFA enrolment across users
 - Open any script in the `scripts/` folder and read its header comments before running it — they list requirements (module installs, permissions, expected outputs).
 
